@@ -2,7 +2,7 @@ import json
 import pytest
 from app.db import connect, init_db
 from app.tools import dispatch, Session
-from app.agent import guard
+from app.agent import guard, safe_replacement
 
 
 @pytest.fixture
@@ -86,7 +86,15 @@ def test_past_followup_rejected(env):
     ("This plot will give you high returns.", True),
     ("Prices are guaranteed to rise.", True),
     ("It is about 12 km from the ORR.", True),
+    ("It is close to the ORR exit.", True),
+    ("Phase four is nearly complete in this layout.", False),
     ("I appreciate your time. Fourteen thousand rupees per square yard.", False),
 ])
 def test_guard(t, bad):
     assert guard(t) is bad
+
+
+def test_discount_gets_its_own_safe_reply():
+    assert safe_replacement("Sure, I can offer a discount.") is not None
+    assert "discount" not in safe_replacement("Sure, I can offer a discount.").lower()
+    assert safe_replacement("The price is fourteen thousand per square yard.") is None

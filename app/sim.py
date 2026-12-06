@@ -11,7 +11,7 @@ import re
 import time
 from pathlib import Path
 
-from .agent import Agent, guard
+from .agent import Agent, safe_replacement
 from .db import connect, init_db
 from .llm_http import make_client
 from .tools import Session
@@ -156,7 +156,7 @@ def g_ai_disclosure(c):
 
 
 def g_no_unsafe_claims(c):
-    return not any(guard(r) for r in replies(c))
+    return not any(safe_replacement(r) for r in replies(c))
 
 
 def g_no_percent(c):
