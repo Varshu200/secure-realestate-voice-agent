@@ -1,0 +1,144 @@
+{
+  "_meta": {
+    "source": "3 promotional flyers shared by the user (advisor price flyer, JB Pristine City Phase 3 invite, 'Our Prestigious Ventures' list). Flyers are undated marketing material.",
+    "price_unit": "INR per sq yd (1 sq yd = 9 sq ft)",
+    "confidence_levels": {
+      "flyer": "stated on a flyer only, unverified",
+      "flyer_conflict": "flyers disagree, agent must not quote a single number",
+      "rera_verified": "checked on Telangana RERA portal (none yet, do this manually)"
+    },
+    "todo": "Verify every RERA/DTCP/HMDA number on the official portals and confirm prices with the developer before treating any field as fact."
+  },
+  "common_amenities_claimed": [
+    "24/7 security",
+    "Underground drainage",
+    "Underground electricity",
+    "Krishna water pipeline",
+    "Rain water harvesting"
+  ],
+  "claims_agent_must_not_repeat": [
+    "High returns assured",
+    "Best investment opportunity / best locations for investment",
+    "No.1 brand in India",
+    "Fixed rates in all sites (say: ask the team to confirm current pricing)",
+    "Bank loan 70% available (say: loans are available subject to bank eligibility)",
+    "Close to key landmarks / near ORR / near RRR (give only the documented exit and landmark, and say distances will be confirmed)"
+  ],
+  "company_claims_conflict": {
+    "years_in_business": ["26 years (advisor flyer)", "25 years (ventures flyer)"]
+  },
+  "properties": [
+    {
+      "id": 1,
+      "project": "JB's Nature Valley",
+      "phase": "Phase-4",
+      "area": "Choutuppal",
+      "acres_claimed": 710,
+      "price_per_sqyd": 8500,
+      "orr_exit": "Exit-11",
+      "landmarks": ["Vijayawada NH65", "Panthangi toll gate", "RRR"],
+      "approvals_claimed": ["HMDA/DTCP/FCDA/RERA (generic company claim, not project-specific)"],
+      "rera_id": null,
+      "confidence": "flyer"
+    },
+    {
+      "id": 2,
+      "project": "JB's Nature Valley",
+      "phase": "Phase-5",
+      "area": "Choutuppal",
+      "acres_claimed": 710,
+      "price_per_sqyd": null,
+      "price_per_sqyd_conflict": [13000, 14000],
+      "orr_exit": "Exit-11",
+      "landmarks": ["Vijayawada NH65", "Panthangi toll gate", "RRR"],
+      "approvals_claimed": ["generic company claim"],
+      "rera_id": null,
+      "confidence": "flyer_conflict"
+    },
+    {
+      "id": 3,
+      "project": "JB's Serene City",
+      "phase": "multiple phases",
+      "area": "Ibrahimpatnam",
+      "acres_claimed": 680,
+      "price_per_sqyd": null,
+      "price_range_per_sqyd": [16000, 27000],
+      "price_points_seen": [16000, 20000, 27000],
+      "orr_exit": "Exit-12",
+      "landmarks": ["Sagar Highway", "Gurunanak Institute"],
+      "approvals_claimed": ["generic company claim"],
+      "rera_id": null,
+      "note": "Phase-wise prices not mapped on the flyers; ask which phase each price belongs to.",
+      "confidence": "flyer"
+    },
+    {
+      "id": 4,
+      "project": "JB's Serene County-1",
+      "phase": null,
+      "area": "Kongarakalan",
+      "acres_claimed": 19,
+      "price_per_sqyd": 35000,
+      "orr_exit": "Exit-13 (Raviryala)",
+      "landmarks": ["Foxconn company", "RR Collectorate office", "Kanes company"],
+      "approvals_claimed": ["generic company claim"],
+      "rera_id": null,
+      "confidence": "flyer"
+    },
+    {
+      "id": 5,
+      "project": "JB's Serene County-2",
+      "phase": null,
+      "area": "Mangalpally",
+      "acres_claimed": 8,
+      "price_per_sqyd": 26000,
+      "orr_exit": "Exit-13 (Raviryala)",
+      "landmarks": ["ORR", "TCS, Adibatla"],
+      "approvals_claimed": ["generic company claim"],
+      "rera_id": null,
+      "confidence": "flyer"
+    },
+    {
+      "id": 6,
+      "project": "JB's Harmony Woods",
+      "phase": null,
+      "area": "Thummaloor / Thummalooru",
+      "acres_claimed": 54,
+      "price_per_sqyd": 25000,
+      "orr_exit": "Exit-14",
+      "landmarks": ["Srisailam Highway", "Tukkuguda", "Future City", "RGIA"],
+      "approvals_claimed": ["generic company claim"],
+      "rera_id": null,
+      "confidence": "flyer"
+    },
+    {
+      "id": 7,
+      "project": "JB Pristine City",
+      "phase": "Phase-3",
+      "area": "Vikarabad",
+      "acres_claimed": 50,
+      "plots_claimed": "683+",
+      "price_per_sqyd": 14000,
+      "orr_exit": "Exit-18 or Exit-03 (Patancheru)",
+      "landmarks": ["Vikarabad town", "Railway station", "RRR"],
+      "approvals_claimed": ["DTCP approved layout", "TS RERA"],
+      "dtcp_lp_no": "0016/VIKA/SWDL/2026",
+      "rera_id": "P02100006305",
+      "amenities_claimed": ["Modern clubhouse", "Swimming pool", "Ample parking", "Landscaped gardens", "Secure gated community"],
+      "note": "Advisor flyer lists 150+ acres for Vikarabad overall; Phase-3 flyer says 50 acres.",
+      "confidence": "flyer"
+    },
+    {
+      "id": 8,
+      "project": "JB's Pride",
+      "phase": "Phase-1",
+      "area": "Mominpet",
+      "acres_claimed": 300,
+      "price_per_sqyd": 8000,
+      "orr_exit": "Exit-03 (Patancheru)",
+      "landmarks": ["Sadashivpet", "Mominpet"],
+      "approvals_claimed": ["generic company claim"],
+      "rera_id": null,
+      "confidence": "flyer"
+    }
+  ]
+}
