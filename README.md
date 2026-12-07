@@ -48,6 +48,41 @@ python -m app.ping                   # connectivity check
 python -m app.cli --lead 1 --reset   # chat with Aria in the terminal
 ```
 
+
+## Knowlarity integration (initial adapter)
+
+The `feature/knowlarity-integration` branch adds `app/knowlarity.py`, a standard-library
+adapter for Knowlarity's documented PSTN **agent-to-customer click-to-call** API.
+
+Configure these environment variables locally (never commit real credentials):
+```powershell
+$env:KNOWLARITY_API_KEY="your-application-access-key"
+$env:KNOWLARITY_SR_API_KEY="your-super-receptionist-api-key"
+$env:KNOWLARITY_NUMBER="+91xxxxxxxxxx"
+$env:KNOWLARITY_AGENT_NUMBER="+91xxxxxxxxxx"
+$env:KNOWLARITY_CHANNEL="Basic"
+```
+
+The adapter deliberately requires both `customer_consented=True` and
+`confirm=True` before it can place a real call. It validates E.164 numbers and
+surfaces API/network errors. **Do not test with a real customer number.**
+
+Important: Knowlarity's documented `/v1/account/call/makecall` endpoint first
+calls the configured agent number and then bridges the customer. This is not, by
+itself, a live AI voice-bot media connection. The documented Notifications
+Streaming API reports call lifecycle events; it is not the caller's audio stream.
+Before implementing the live Aria conversation, obtain written confirmation from
+Knowlarity that your account/plan supports a bidirectional Voice Streaming or
+Voicebot WebSocket, and request its exact WebSocket message/audio protocol.
+
+Also confirm with Knowlarity whether a custom ringback tune can be configured for
+your outbound call flow. Ringback audio is carrier/provider controlled; it should
+not be implemented as an ordinary audio file played by the Python agent. Aria's
+spoken greeting after answer will be handled separately by the voice-bot media
+integration and text-to-speech layer.
+
+The Knowlarity adapter tests use a mocked HTTP response; they do not place calls.
+
 ## Adversarial simulator
 ```powershell
 python -m app.sim --list
@@ -79,7 +114,7 @@ intermittent (1 of 3 runs each): a proximity phrase and a discount-related reply
 
 ## Layout
 ```
-app/      db.py  tools.py  agent.py  llm_http.py  cli.py  sim.py  ping.py
+app/      db.py  tools.py  agent.py  llm_http.py  knowlarity.py  cli.py  sim.py  ping.py
 data/     jb_projects_seed.json
 tests/    tools, agent loop, http client, simulator
 docs/     threat_model.md
