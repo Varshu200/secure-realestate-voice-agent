@@ -116,7 +116,7 @@ class KnowlarityClient:
         except json.JSONDecodeError as exc:
             raise KnowlarityError("Knowlarity returned an invalid JSON response.") from exc
 
-        if status < 200 or status >= 300 or "error" in result:
+        if status < 200 or status >= 300 or result.get("error"):
             raise KnowlarityError("Knowlarity call request failed: " + str(result)[:500])
 
         return result
